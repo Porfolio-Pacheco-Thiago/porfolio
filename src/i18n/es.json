@@ -23,10 +23,10 @@
       {
         "id": "lovelytics",
         "title": "Lovelytics (a CDW company)",
-        "subtitle": "Ingeniero de Datos Junior",
+        "subtitle": "Ingeniero de Datos",
         "period": "Diciembre 2025 — Presente",
         "location": "EE. UU. (Remoto)",
-        "desc": "Lovelytics es una consultora líder en Estados Unidos especializada en datos e inteligencia artificial. Dentro de la compañía, me destaco como uno de los integrantes más jóvenes y el único ingeniero de mi edad, entregando resultados acelerados y demostrando un rendimiento que supera las expectativas estándar para mi nivel de experiencia.",
+        "desc": "Consultora estadounidense de datos e inteligencia artificial, parte de CDW. Trabajo en plataformas de datos para clientes enterprise, con ingesta y procesamiento en Databricks, Spark y Azure.",
         "clients": [
           {
             "id": "toyota",
@@ -47,7 +47,7 @@
             "id": "gp",
             "label": "Cliente: GP (Grupo Petersen)",
             "period": "Enero 2026 — Julio 2026",
-            "desc": "Diseño y optimización de pipelines de datos para procesar más de 250 TB de información financiera minorista. Formé parte del proceso de modernización tecnológica de la infraestructura del cliente.",
+            "desc": "Optimicé los 6 pipelines centrales que procesan más de 250 TB de información financiera minorista en Cloudera, de ejecución diaria encadenada con procesos de otros equipos. Unifiqué el versionado y el linaje de la lógica de procesamiento refactorizando los pipelines para consumir queries y metadatos JSON desde GitLab en reemplazo de Atlas.",
             "tags": [
               "Pipelines de Datos",
               "Cloud",
@@ -73,9 +73,9 @@
         "id": "fiubaton",
         "title": "FIUBAtón 2025",
         "subtitle": "1er Puesto — Solución Ganadora",
-        "period": "Octubre 2025",
+        "period": "Septiembre 2025",
         "location": "Hackathon Industrial",
-        "desc": "Obtuve el primer puesto absoluto entre más de 450 competidores en el hackathon de ingeniería más importante de la facultad. Lideré un equipo para desarrollar una solución tecnológica innovadora en un lapso ininterrumpido de 36 horas, superando los desafíos industriales auspiciados por más de 5 empresas líderes del sector IT.",
+        "desc": "Obtuve el primer puesto entre los 130 participantes seleccionados —de más de 400 inscriptos— en el hackathon de ingeniería más importante de la facultad. Lideré un equipo para desarrollar una solución tecnológica innovadora en un lapso ininterrumpido de 33 horas, superando los desafíos industriales auspiciados por más de 5 empresas líderes del sector IT.",
         "tags": [
           "Competencia",
           "Innovación",
@@ -104,7 +104,7 @@
             "id": "algos-adhonorem",
             "label": "Teoría de Algoritmos - Ayudante Ad-honorem",
             "period": "Agosto 2024 — Febrero 2025",
-            "desc": "Ingresé al equipo docente para hacer frente a la sobredemanda extrema de la materia, la cual contaba con más de 500 inscriptos para solo 100 vacantes. Me encargué de la corrección, evaluación y el seguimiento técnico detallado de los alumnos."
+            "desc": "Ingresé al equipo docente para hacer frente a la sobredemanda extrema de la materia, la cual contaba con más de 500 inscriptos para solo 150 vacantes. Me encargué de la corrección, evaluación y el seguimiento técnico detallado de los alumnos."
           }
         ],
         "location": "Buenos Aires"
@@ -114,7 +114,7 @@
         "title": "Universidad de Buenos Aires (UBA)",
         "subtitle": "Ingeniería Informática / de Software",
         "period": "2023 — 2026",
-        "desc": "Completé el plan de estudios en tan solo 3.5 años, superando ampliamente el tiempo oficial de 6 años y el promedio histórico real de 8 años de la institución. Fui la tercera persona en toda la historia de la facultad en lograr esta graduación en tiempo récord, alcanzando un hito académico sin precedentes desde 1938.",
+        "desc": "Completé el plan de estudios en tan solo 3.5 años, superando ampliamente el tiempo oficial de 6 años y el promedio histórico real de 8 años de la institución. Fui la tercera persona en toda la historia de la facultad en graduarse en ese tiempo.",
         "tags": [
           "Récord Académico Histórico"
         ],
@@ -151,9 +151,9 @@
     "marcasPrev": "Marcas anteriores",
     "marcasNext": "Marcas siguientes",
     "bio": [
-      "Ingeniero de Software (UBA). Graduado a los 21 años — hito histórico desde 1938.",
+      "Ingeniero de Software (UBA). Graduado en 3,5 años a los 21 — el tercero en la historia de la facultad.",
       "Data Engineer en Lovelytics (a CDW company).",
-      "Catedrático de grado en Aprendizaje Automático (UBA).",
+      "Ayudante de Teoría de Algoritmos (UBA).",
       "Estudios avanzados en Aprendizaje Profundo (UBA).",
       "Desarrollo sistemas distribuidos y arquitecturas de software, datos e inteligencia artificial."
     ],

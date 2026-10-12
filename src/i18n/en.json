@@ -23,10 +23,10 @@
       {
         "id": "lovelytics",
         "title": "Lovelytics (a CDW company)",
-        "subtitle": "Junior Data Engineer",
+        "subtitle": "Data Engineer",
         "period": "December 2025 — Present",
         "location": "U.S. (Remote)",
-        "desc": "Lovelytics is a premier US-based data and AI consulting firm. Within the company, I stand out as one of the youngest members and the only engineer of my age, delivering accelerated results and demonstrating performance that exceeds standard expectations for my experience level.",
+        "desc": "A US-based data and AI consultancy, part of CDW. I work on data platforms for enterprise clients, building ingestion and processing on Databricks, Spark and Azure.",
         "clients": [
           {
             "id": "toyota",
@@ -47,7 +47,7 @@
             "id": "gp",
             "label": "Client: GP (Grupo Petersen)",
             "period": "January 2026 — July 2026",
-            "desc": "Engineered and optimized data pipelines to process over 250 TB of retail financial data. I took part in the client's technological modernization process.",
+            "desc": "Optimized the 6 core pipelines processing 250+ TB of retail financial data on Cloudera, running daily in a chain with other teams' processes. Unified versioning and lineage of the processing logic by refactoring the pipelines to consume queries and JSON metadata from GitLab instead of Atlas.",
             "tags": [
               "Data Pipelines",
               "Cloud",
@@ -73,9 +73,9 @@
         "id": "fiubaton",
         "title": "FIUBAtón 2025",
         "subtitle": "1st Place — Winning Solution",
-        "period": "October 2025",
+        "period": "September 2025",
         "location": "Industrial Hackathon",
-        "desc": "Secured 1st place overall among 450+ competitors in the faculty's premier engineering hackathon. Led a collaborative team to engineer an innovative tech solution during a continuous 36-hour challenge, solving high-stakes problems sponsored by 5+ leading IT corporations.",
+        "desc": "Secured 1st place among the 130 selected participants — chosen from 400+ applicants — in the faculty's premier engineering hackathon. Led a collaborative team to engineer an innovative tech solution during a continuous 33-hour challenge, solving high-stakes problems sponsored by 5+ leading IT corporations.",
         "tags": [
           "Competition",
           "Innovation",
@@ -104,7 +104,7 @@
             "id": "algos-adhonorem",
             "label": "Theory of Algorithms - Ayudante Ad-honorem",
             "period": "August 2024 — February 2025",
-            "desc": "Joined the teaching staff to help tackle the course's overwhelming demand, which faced over 500 applications for only 100 available spots. I was responsible for grading, evaluating, and providing detailed technical tracking for students."
+            "desc": "Joined the teaching staff to help tackle the course's overwhelming demand, which faced over 500 applications for only 150 available spots. I was responsible for grading, evaluating, and providing detailed technical tracking for students."
           }
         ],
         "location": "Buenos Aires"
@@ -114,7 +114,7 @@
         "title": "University of Buenos Aires (UBA)",
         "subtitle": "Computer / Software Engineering",
         "period": "2023 — 2026",
-        "desc": "Completed the rigorous degree program in just 3.5 years, drastically outperforming both the official 6-year curriculum and the historical 8-year average. I became the third person in the faculty's history to achieve this record-breaking graduation time, a milestone untouched since 1938.",
+        "desc": "Completed the rigorous degree program in just 3.5 years, drastically outperforming both the official 6-year curriculum and the historical 8-year average. I became the third person in the faculty's history to graduate in that time.",
         "tags": [
           "Historic Academic Record"
         ],
@@ -151,9 +151,9 @@
     "marcasPrev": "Previous logos",
     "marcasNext": "Next logos",
     "bio": [
-      "Software Engineer (UBA). Graduated at 21 — a historical milestone since 1938.",
+      "Software Engineer (UBA). Graduated in 3.5 years at 21 — third in the faculty's history.",
       "Data Engineer at Lovelytics (a CDW company).",
-      "Undergraduate lecturer in Machine Learning (UBA).",
+      "Teaching assistant in Theory of Algorithms (UBA).",
       "Advanced studies in Deep Learning (UBA).",
       "I build distributed systems and software, data and artificial intelligence architectures."
     ],
