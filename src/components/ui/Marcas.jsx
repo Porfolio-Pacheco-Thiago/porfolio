@@ -37,13 +37,23 @@ export default function Marcas() {
     const [paso, setPaso] = useState(TOTAL);
     const [saltando, setSaltando] = useState(false);
     const relojRef = useRef(null);
+    const contenedorRef = useRef(null);
+    const [visible, setVisible] = useState(false);
 
     // Arranca —o rearranca— la espera. Se rearranca al tocar una flecha: si no, el
     // avance automático podía caer justo después del click y pasar dos de una.
     const programar = useCallback(() => {
         clearInterval(relojRef.current);
-        if (prefiereMenosMovimiento()) return;
+        if (!visible || prefiereMenosMovimiento()) return;
         relojRef.current = setInterval(() => setPaso(p => p + 1), ESPERA);
+    }, [visible]);
+
+    useEffect(() => {
+        const nodo = contenedorRef.current;
+        if (!nodo) return;
+        const observador = new IntersectionObserver(([entrada]) => setVisible(entrada.isIntersecting));
+        observador.observe(nodo);
+        return () => observador.disconnect();
     }, []);
 
     useEffect(() => {
@@ -77,7 +87,7 @@ export default function Marcas() {
     }, [saltando]);
 
     return (
-        <div className="marcas">
+        <div className="marcas" ref={contenedorRef}>
             <p className="marcas-titulo">{t('hero.marcas')}</p>
             <div className="marcas-carrusel">
                 <Flecha lado="prev" etiqueta={t('hero.marcasPrev')} onClick={() => mover(-1)} />

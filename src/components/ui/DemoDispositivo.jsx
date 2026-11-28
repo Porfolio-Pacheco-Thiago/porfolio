@@ -357,6 +357,7 @@ export default function DemoDispositivo({
                                 key={video.nombre}
                                 src={video.src}
                                 poster={video.poster}
+                                preload="metadata"
                                 playsInline
                                 loop={enBucle}
                                 muted={enBucle}

@@ -197,15 +197,31 @@
 }
 
 .btn-primary {
+    position: relative;
     background: var(--btn-primary-bg);
     color: var(--btn-primary-fg);
 }
 
 @media (hover: hover) and (pointer: fine) {
     .btn-primary:hover {
-        box-shadow: 0 0 30px var(--accent-glow-raw);
         transform: translateY(-2px);
     }
+}
+
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -4px;
+    border-radius: inherit;
+    box-shadow: 0 0 30px var(--accent-glow-raw);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover::after { opacity: 1; }
 }
 
 

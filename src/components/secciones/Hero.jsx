@@ -23,16 +23,34 @@ export default function Hero({ loading, sinRiel, contactoAbierto, onContacto }) 
     // pantalla, y este proyecto ya tuvo un problema térmico con animaciones
     // permanentes. Se pausa cuando sale de vista.
     const [flechaVisible, setFlechaVisible] = useState(true);
+    const [heroVisible, setHeroVisible] = useState(true);
+    const heroRef = useRef(null);
 
     // El video del hero pesa 1,2 MB (VP9) o 1,7 MB (VP8), y con `preload="auto"`
     // se baja entero antes de que se vea nada. En un teléfono eso es lo más caro
     // de la página —el resto junto pesa menos— y no compra nada que el póster no
     // dé ya: es el mismo cuadro, con su alfa, en 39 KB. Debajo del corte de
-    // `SIN_VIDEO`, que es donde el hero se apila, se sirve solo el póster.
+    // `SIN_VIDEO`, que es donde el hero se apila, se sirve solo el póster. Safari/WebKit
+    // (incluidos todos los navegadores de iOS) no compone el alfa de WebM VP8/VP9,
+    // por eso también se sirve el póster allí.
     //
     // Va con la variante **inicial** del hook, que no escucha el cambio, y eso es
     // deliberado: ver la nota de `useMediaQueryInicial`.
     const angosto = useMediaQueryInicial(SIN_VIDEO);
+    // Se decide una sola vez, al montar. El hero se vuelve a renderizar al entrar y
+    // salir de pantalla, y si la medición de cuadros baja la calidad después, el
+    // video no debe cambiarse por el póster en pleno scroll.
+    const [soloPoster] = useState(() => angosto
+        || document.documentElement.dataset.calidad === 'baja'
+        || /Apple/i.test(navigator.vendor));
+
+    useEffect(() => {
+        const hero = heroRef.current;
+        if (!hero) return;
+        const obs = new IntersectionObserver(([entrada]) => setHeroVisible(entrada.isIntersecting));
+        obs.observe(hero);
+        return () => obs.disconnect();
+    }, []);
 
     useEffect(() => {
         const el = flechaRef.current;
@@ -64,8 +82,8 @@ export default function Hero({ loading, sinRiel, contactoAbierto, onContacto }) 
     };
 
     return (
-        <section id="about" className="hero">
-            <div className="hero-bg-glow" />
+        <section ref={heroRef} id="about" className="hero">
+            <div className="hero-bg-glow" data-visible={heroVisible} />
 
             {/* Las tres figuras que decoran las secciones de abajo, en chico y
                 repartidas por los márgenes: anticipan lo que viene. */}
@@ -144,8 +162,8 @@ export default function Hero({ loading, sinRiel, contactoAbierto, onContacto }) 
                 </div>
                 <div className="hero-visual">
                     <div className="hero-video-wrapper reveal" style={{ transitionDelay: '200ms' }}>
-                        {angosto
-                            ? <img src={heroPoster} alt="Thiago Pacheco" className="hero-video" />
+                        {soloPoster
+                            ? <img src={heroPoster} alt="Thiago Pacheco" className="hero-video" fetchPriority="high" decoding="async" width="1422" height="1280" />
                             : <video
                                 ref={videoRef}
                                 className="hero-video"

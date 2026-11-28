@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { useMenosMovimiento } from '../../hooks/useMenosMovimiento';
 import './LogoFila.css';
 
@@ -14,13 +15,37 @@ import './LogoFila.css';
  * - Van con `loop` y sin escuchar `ended`: acá no hay turnos que contar, así que no
  *   existe el motivo por el que `LogoBucle` tiene que prescindir del atributo.
  */
-export default function LogoFila({ videos, className }) {
+export default function LogoFila({ videos, className, visible = true }) {
     // Con movimiento reducido se muestran los tres quietos, en su portada.
     const quieto = useMenosMovimiento();
+    const contenedor = useRef(null);
+    const [enViewport, setEnViewport] = useState(false);
+    const [cerca, setCerca] = useState(false);
+    useEffect(() => {
+        const nodo = contenedor.current;
+        if (!nodo) return;
+        const observador = new IntersectionObserver(([entrada]) => setEnViewport(entrada.isIntersecting));
+        observador.observe(nodo);
+        return () => observador.disconnect();
+    }, []);
+    useEffect(() => {
+        const nodo = contenedor.current;
+        if (!nodo) return;
+        const observador = new IntersectionObserver(([entrada]) => setCerca(entrada.isIntersecting), { rootMargin: '600px 0px' });
+        observador.observe(nodo);
+        return () => observador.disconnect();
+    }, []);
+    const activo = visible && enViewport && !quieto;
+    useEffect(() => {
+        contenedor.current?.querySelectorAll('video').forEach(video => {
+            if (activo) video.play().catch(() => {});
+            else video.pause();
+        });
+    }, [activo]);
 
     return (
         // Es ornamento: lo que nombra a la tarjeta es su título, que está al lado.
-        <div className={className} aria-hidden="true">
+        <div ref={contenedor} className={className} aria-hidden="true">
             {videos.map(({ src, poster }) => (
                 <video
                     key={src}
@@ -29,17 +54,13 @@ export default function LogoFila({ videos, className }) {
                     // El cuadro que se ve mientras el video no reproduce: al arrancar,
                     // con movimiento reducido, o si el navegador difiere el autoplay.
                     poster={poster}
-                    autoPlay={!quieto}
-                    loop={!quieto}
+                    autoPlay={activo}
+                    loop={activo}
                     muted
                     playsInline
-                    // `metadata` y no `auto`. Los tres viven en la franja de la tarjeta
-                    // **abierta**, que existe en el DOM desde que carga la página con
-                    // `opacity: 0` — o sea que con `auto` se bajaban enteros y se les
-                    // reservaba un decoder a cada uno para algo que nadie está mirando, y
-                    // eso por cada tarjeta con videos de marca. El póster tapa el hueco
-                    // hasta que arrancan.
-                    preload="metadata"
+                    // El póster tapa el hueco hasta acercarse; así no se descargan videos
+                    // de franjas ocultas al cargar la página.
+                    preload={cerca ? 'auto' : 'none'}
                 />
             ))}
         </div>

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useMenosMovimiento } from '../../hooks/useMenosMovimiento';
 
 /**
@@ -16,13 +16,36 @@ import { useMenosMovimiento } from '../../hooks/useMenosMovimiento';
  */
 const VUELTAS = 3;
 
-export default function LogoBucle({ videos, className }) {
+export default function LogoBucle({ videos, className, visible = true }) {
     const [actual, setActual] = useState(0);
     const vueltas = useRef(0);
     const ref = useRef(null);
 
     // Con movimiento reducido no hay bucle: se muestra el primero quieto.
     const quieto = useMenosMovimiento();
+    const [enViewport, setEnViewport] = useState(false);
+    const [cerca, setCerca] = useState(false);
+    useEffect(() => {
+        const nodo = ref.current;
+        if (!nodo) return;
+        const observador = new IntersectionObserver(([entrada]) => setEnViewport(entrada.isIntersecting));
+        observador.observe(nodo);
+        return () => observador.disconnect();
+    }, []);
+    useEffect(() => {
+        const nodo = ref.current;
+        if (!nodo) return;
+        const observador = new IntersectionObserver(([entrada]) => setCerca(entrada.isIntersecting), { rootMargin: '600px 0px' });
+        observador.observe(nodo);
+        return () => observador.disconnect();
+    }, []);
+    const activo = visible && enViewport && !quieto;
+    useEffect(() => {
+        const video = ref.current;
+        if (!video) return;
+        if (activo) video.play().catch(() => {});
+        else video.pause();
+    }, [activo, actual]);
 
     function alTerminar() {
         vueltas.current += 1;
@@ -30,7 +53,7 @@ export default function LogoBucle({ videos, className }) {
             // Rebobinar y volver a arrancar en vez de remontar: es la misma pieza, y
             // remontarla la haría pedirse de nuevo al servidor.
             ref.current.currentTime = 0;
-            ref.current.play();
+            ref.current.play().catch(() => {});
             return;
         }
         vueltas.current = 0;
@@ -39,26 +62,21 @@ export default function LogoBucle({ videos, className }) {
 
     return (
         <video
-            // La `key` fuerza el remonte al cambiar de video. Es lo que hace que el
-            // nuevo arranque solo por su `autoPlay`, sin tener que encadenar un
-            // `load()` y un `play()` a mano después de que React cambie el `src`.
-            key={actual}
+            // Al cambiar `src`, el elemento recarga el video por sí solo; el efecto
+            // de arriba llama a `play()` cuando está activo.
             ref={ref}
             className={className}
             src={videos[quieto ? 0 : actual].src}
             // El cuadro que se ve mientras el video no esté reproduciendo: al arrancar,
             // con movimiento reducido, o si el navegador difiere el autoplay.
             poster={videos[quieto ? 0 : actual].poster}
-            autoPlay={!quieto}
+            autoPlay={activo}
             muted
             playsInline
-            // `auto` y no `metadata`: el autoplay puede quedar diferido —pestaña en
-            // segundo plano, ahorro de datos, movimiento reducido— y con solo la
-            // metadata bajada no hay ningún cuadro decodificado, así que la ventana se
-            // queda en blanco. Con el archivo entero, lo peor que pasa es que se vea el
-            // primer cuadro quieto. Pesan menos de 220 KB y se piden de a uno.
-            preload="auto"
-            onEnded={quieto ? undefined : alTerminar}
+            // El póster cubre el hueco: traer el video entero recién cuando se acerca
+            // evita descargar logos de tarjetas que siguen muy abajo en la página.
+            preload={cerca ? 'auto' : 'none'}
+            onEnded={activo ? alTerminar : undefined}
             // Es ornamento: lo que nombra a la tarjeta es su título, que está al lado.
             aria-hidden="true"
         />

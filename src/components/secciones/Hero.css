@@ -385,20 +385,36 @@
 
 .hero-video-wrapper {
     position: relative;
+    isolation: isolate;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
+.hero-video-wrapper::after {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    width: 82%;
+    height: 14%;
+    bottom: 0;
+    left: 9%;
+    background: radial-gradient(ellipse, rgb(var(--sombra-rgb) / 0.38), transparent 70%);
+    pointer-events: none;
+}
+
 .hero-video {
+    position: relative;
+    z-index: 1;
     height: 680px;
     width: auto;
     max-width: 100%;
     display: block;
     cursor: pointer;
     transform: translateY(-4.5rem);
-    filter: drop-shadow(0 24px 50px rgb(var(--sombra-rgb) / 0.35));
 }
+
+.hero-bg-glow[data-visible="false"] { animation-play-state: paused; }
 
 /* Es un botón: baja a Trayectoria con el mismo desplazamiento que usan los links
    del navbar. Hereda `cursor: none` del cursor propio, así que lo que lo delata

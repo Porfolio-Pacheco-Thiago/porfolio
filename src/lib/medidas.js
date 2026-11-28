@@ -109,11 +109,25 @@ export function escalaLienzo() {
  * detalle: en iOS `dvh` es lo que evita el salto cuando se retrae la barra de direcciones,
  * y un número fijo en píxeles perdería eso.
  */
+let frameLienzo = 0;
+let aplicada = null;
 function aplicarLienzo() {
+    if (frameLienzo) return;
+    frameLienzo = requestAnimationFrame(() => {
+        frameLienzo = 0;
+        medirLienzo();
+    });
+}
+
+function medirLienzo() {
     const raiz = document.documentElement;
     const angosto = window.matchMedia(SIN_RIEL).matches;
-    escala = angosto ? 1 : raiz.clientWidth / LIENZO;
-    raiz.style.setProperty('--escala', String(escala));
+    const nuevaEscala = angosto ? 1 : raiz.clientWidth / LIENZO;
+    if (aplicada === null || Math.abs(nuevaEscala - aplicada) >= 0.001) {
+        escala = nuevaEscala;
+        aplicada = nuevaEscala;
+        raiz.style.setProperty('--escala', String(escala));
+    }
     if (angosto) raiz.style.removeProperty('--alto-lienzo');
     else raiz.style.setProperty('--alto-lienzo', `${window.innerHeight / escala}px`);
 }
@@ -129,10 +143,11 @@ function aplicarLienzo() {
  *
  * Escucha `resize` y no el corte de {@link SIN_RIEL}: no le alcanza con saber de qué lado
  * está, necesita el ancho exacto en cada cuadro del arrastre. Y es el **único** oyente de
- * `resize` que toca la escala, así que no hay orden que pueda salir mal.
+ * `resize` que toca la escala; la medición se agrupa en el siguiente frame para evitar
+ * trabajo repetido durante el arrastre de la ventana.
  */
 export function iniciarLienzo() {
-    aplicarLienzo();
+    medirLienzo();
     window.addEventListener('resize', aplicarLienzo);
 }
 

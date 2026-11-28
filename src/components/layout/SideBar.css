@@ -21,8 +21,6 @@
     border-left: none;
     border-radius: 0 14px 14px 0;
     background: var(--bg-primary-alpha);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
 }
 
 .riel-lista {

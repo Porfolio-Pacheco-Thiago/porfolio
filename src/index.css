@@ -1,10 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Archivo:wdth,wght@112,400..700&family=Chakra+Petch:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap');
-
 /* Design System — CSS Variables */
 :root {
   /* Dark Theme (default) */
   --bg-primary: #1a1a1a;
-  --bg-primary-alpha: rgba(26, 26, 26, 0.85);
+  --bg-primary-alpha: rgba(26, 26, 26, 0.96);
   --bg-secondary: #242424;
   --bg-card: #2a2a2a;
   --accent: #00e676;
@@ -192,7 +190,7 @@
      que el acento baja a un verde profundo: 6.0:1 sobre el fondo y 11.8:1
      sobre las tarjetas blancas. */
   --bg-primary: #8fbfa0;
-  --bg-primary-alpha: rgba(143, 191, 160, 0.85);
+  --bg-primary-alpha: rgba(143, 191, 160, 0.96);
   /* Invertido respecto de un tema claro normal: la tarjeta es verde oscuro y
      lo que va adentro (chips de tecnología, huecos de galería) es blanco. El
      verde claro anterior se despegaba apenas 1.23:1 de la página; este llega a
@@ -374,8 +372,20 @@ html[data-cargando] :not(.loader):not(.loader *) {
 .reveal {
   transform: translateY(28px);
   transition: opacity 0.6s ease, transform 0.6s ease;
-  will-change: opacity, transform;
 }
+
+html[data-calidad="baja"] .reveal { transform: none; }
+
+/* El nivel medio conserva el dibujo, pero detiene su giro caro en cada frame. */
+html[data-calidad="media"] .wire-turn,
+html[data-calidad="media"] .wire-spin { animation: none !important; }
+html[data-calidad="baja"] .wire { display: none !important; }
+html[data-calidad="media"] .cursor,
+html[data-calidad="baja"] .cursor { display: none !important; }
+html[data-calidad="media"].tiene-cursor-propio,
+html[data-calidad="media"].tiene-cursor-propio *,
+html[data-calidad="baja"].tiene-cursor-propio,
+html[data-calidad="baja"].tiene-cursor-propio * { cursor: auto !important; }
 
 .reveal-fade {
   transition: opacity 0.7s ease;
@@ -385,9 +395,6 @@ html[data-cargando] :not(.loader):not(.loader *) {
 .reveal-fade[data-revealed] {
   opacity: 1;
   transform: none;
-  /* Se suelta la capa promovida una vez que el elemento apareció: `will-change`
-     tiene que ser temporal, si no quedan ~30 capas vivas toda la sesión. */
-  will-change: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {

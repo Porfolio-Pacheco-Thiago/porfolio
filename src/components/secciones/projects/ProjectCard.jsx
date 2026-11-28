@@ -156,7 +156,7 @@ export default function ProjectCard({
                         cerrada — el mismo mecanismo que ya usaban las
                         tres versiones de `portada`. */}
                     {marca.videos.length > 0 ? (
-                        <LogoBucle className="project-marca" videos={marca.videos} />
+                        <LogoBucle className="project-marca" videos={marca.videos} visible={!abierta} />
                     ) : marca.imagen && (
                         <img className={`project-marca ${marca.claro ? 'es-oscuro' : ''}`} src={marca.imagen} alt="" loading="lazy" decoding="async" />
                     )}
@@ -178,7 +178,7 @@ export default function ProjectCard({
                         // se turnan —`LogoBucle`—, pero acá la franja da
                         // para los tres en fila, y turnarlos escondería dos
                         // tercios de la pieza sin ganar nada.
-                        <LogoFila className="project-marca-grande es-fila" videos={marca.videos} />
+                        <LogoFila className="project-marca-grande es-fila" videos={marca.videos} visible={abierta} />
                     ) : marca.grande && (
                         <img className={`project-marca-grande ${marca.grandeClaro ? 'es-oscuro' : ''}`} src={marca.grande} alt="" loading="lazy" decoding="async" />
                     )}

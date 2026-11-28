@@ -57,5 +57,7 @@ export function conVistaTransicion(cambio, { activaRef, alEmpezar, alTerminar } 
  * @returns {boolean}
  */
 export function soportaVistaTransicion() {
-    return Boolean(document.startViewTransition) && !prefiereMenosMovimiento();
+    return Boolean(document.startViewTransition)
+        && !prefiereMenosMovimiento()
+        && document.documentElement.dataset.calidad !== 'baja';
 }

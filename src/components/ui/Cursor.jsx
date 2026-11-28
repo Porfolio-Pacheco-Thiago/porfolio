@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { escalaLienzo, prefiereMenosMovimiento } from '../../lib/medidas';
+import { nivelCalidad } from '../../lib/calidad';
 import './Cursor.css';
 
 /**
@@ -28,7 +29,7 @@ export default function Cursor() {
         // desarma escuchas de mouse y una clase en `<html>`, y no hay ningún caso real
         // en el que un puntero pase de grueso a fino con la página abierta.
         const fino = window.matchMedia('(pointer: fine)').matches;
-        if (!fino || prefiereMenosMovimiento()) return;
+        if (!fino || prefiereMenosMovimiento() || nivelCalidad() !== 'alta') return;
 
         const el = ref.current;
         if (!el) return;
