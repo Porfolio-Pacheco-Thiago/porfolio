@@ -259,14 +259,14 @@
       {
         "id": "specforge",
         "title": "SpecForge",
-        "shortDesc": "A language-agnostic CLI platform that automates Property-Based Testing on APIs and writes the test suites on its own.",
-        "fullDesc": "A language-agnostic CLI platform built to automate Property-Based Testing (PBT) on APIs (thesis project). The tool surfaces edge cases, uncovers security vulnerabilities and stress-tests any endpoint by generating test suites completely on its own, with no manual writing involved.\n\nArchitecturally, it pairs large language models (LLMs) with an advanced static-analysis engine that extracts Abstract Syntax Trees (AST) to map the routing logic and the source code in depth. It uses a schema-synthesis algorithm that reads the project's structure on the fly and orchestrates the test runs, working as an intelligent validation agent.",
+        "shortDesc": "Finds bugs in REST APIs: reads the OpenAPI spec and the source code, infers business rules with an LLM and fuzzes the running API with property-based testing.",
+        "fullDesc": "Spec Forge finds bugs in REST APIs. From the OpenAPI description and, optionally, the source code, it sends a stream of requests to the running API and checks rules that must always hold: never a 500, responses that match the schema, no undeclared status codes, and the business rules it reads from the code. Every finding is shrunk to the smallest example that still fails and saved with its trace, so it can be replayed exactly.\n\nWhat sets it apart is the context the model gets: with Tree-sitter it locates each endpoint's handler across ten languages and hands the LLM (OpenAI, Anthropic, Gemini or Ollama) the exact code, without chunking or embedding the repository. The inferred rules are validated as a typed contract, and a purpose-built engine compiles them into Hypothesis strategies, with stateful, authorization, resilience and performance modes plus a vulnerability-hunting strategy. For each finding it can explain the root cause and propose a patch, applied only with approval.\n\nIt runs locally: it estimates the LLM cost before spending, keeps the history in SQLite, and is driven from a CI-ready CLI (exit codes and JUnit XML) or a desktop app. Engineering capstone project, built by a team of four.",
         "tags": [
-          "AST Parsing",
-          "LLMs",
           "Property-Based Testing",
-          "Static Analysis",
-          "CLI",
+          "Fuzzing",
+          "Tree-sitter (AST)",
+          "LLMs",
+          "Hypothesis",
           "Python"
         ]
       },

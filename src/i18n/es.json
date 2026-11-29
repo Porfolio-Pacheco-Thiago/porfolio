@@ -259,14 +259,14 @@
       {
         "id": "specforge",
         "title": "SpecForge",
-        "shortDesc": "Plataforma CLI agnóstica al lenguaje que automatiza el Property-Based Testing en APIs y genera las suites de tests sola.",
-        "fullDesc": "Plataforma CLI agnóstica al lenguaje diseñada para automatizar el Property-Based Testing (PBT) en APIs (Proyecto de Tesis). La herramienta expone casos límite, descubre vulnerabilidades de seguridad y somete a pruebas de estrés cualquier endpoint generando suites de tests de forma completamente autónoma, eliminando la necesidad de escritura manual.\n\nA nivel arquitectónico, integra Grandes Modelos de Lenguaje (LLMs) con un motor avanzado de análisis estático que extrae Árboles de Sintaxis Abstracta (AST) para mapear profundamente la lógica de ruteo y el código fuente. Emplea un algoritmo de síntesis de esquemas que interpreta dinámicamente la estructura del proyecto y orquesta la ejecución de las pruebas, operando como un agente inteligente de validación.",
+        "shortDesc": "Encuentra bugs en APIs REST: lee la spec OpenAPI y el código fuente, infiere reglas de negocio con un LLM y fuzzea la API en ejecución con property-based testing.",
+        "fullDesc": "Spec Forge encuentra bugs en APIs REST. A partir de la especificación OpenAPI y, opcionalmente, del código fuente, genera un flujo de peticiones contra la API en ejecución y verifica reglas que siempre deben cumplirse: nunca un error 500, respuestas que respetan el esquema, ningún código de estado no declarado y las reglas de negocio que lee del código. Cada hallazgo se reduce al ejemplo mínimo que sigue fallando y se guarda con su traza, para reproducirlo tal cual.\n\nSu diferencia está en el contexto que recibe el modelo: con Tree-sitter localiza el handler de cada endpoint en diez lenguajes y le entrega al LLM (OpenAI, Anthropic, Gemini u Ollama) el código exacto, sin fragmentar ni vectorizar el repositorio. Las reglas inferidas se validan como un contrato tipado y un motor propio las compila a estrategias de Hypothesis, con modos con estado, de autorización, de resiliencia y de rendimiento, y una estrategia orientada a vulnerabilidades. Para cada hallazgo puede explicar la causa y proponer un parche, que solo se aplica con aprobación.\n\nCorre local: estima el costo del LLM antes de gastar, guarda el historial en SQLite y se usa desde un CLI listo para CI (códigos de salida y JUnit XML) o desde una app de escritorio. Trabajo Profesional de Ingeniería, desarrollado en un equipo de cuatro.",
         "tags": [
-          "AST Parsing",
-          "LLMs",
           "Property-Based Testing",
-          "Static Analysis",
-          "CLI",
+          "Fuzzing",
+          "Tree-sitter (AST)",
+          "LLMs",
+          "Hypothesis",
           "Python"
         ]
       },
