@@ -32,7 +32,7 @@
             "id": "toyota",
             "label": "Cliente: Toyota",
             "period": "Julio 2026 — Presente",
-            "desc": "Desarrollo del pipeline de telemetría vehicular (250 GB/semana). Me encargo de corregir anomalías métricas de sensores físicos heredados (V1) y escalar la arquitectura de ingesta para soportar el alto volumen del nuevo hardware automotriz (V2).",
+            "desc": "Desarrollo del pipeline de telemetría vehicular (250 GB/semana): ingesta, limpieza y tratamiento del dato, y validación de que llegue correctamente; cuando no, analizo la causa y la presento con métricas y propuestas de solución. En un equipo de 2, diseño desde cero la arquitectura de ingesta multinube (Azure + AWS Kinesis) para el nuevo hardware automotriz (V2).",
             "tags": [
               "Azure",
               "Databricks",

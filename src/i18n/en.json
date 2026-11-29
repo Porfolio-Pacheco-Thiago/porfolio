@@ -32,7 +32,7 @@
             "id": "toyota",
             "label": "Client: Toyota",
             "period": "July 2026 — Present",
-            "desc": "Development of the vehicle telemetry pipeline (250 GB/week). I fix metric anomalies from legacy physical sensors (V1) and scale the ingestion architecture to support the high volume of the new automotive hardware (V2).",
+            "desc": "Development of the vehicle telemetry pipeline (250 GB/week): data ingestion, cleaning and processing, and validating that the data arrives correctly; when it doesn't, I find out why and present it with metrics and proposed fixes. In a team of two, I'm designing a new multi-cloud ingestion architecture (Azure + AWS Kinesis) from scratch for the new automotive hardware (V2).",
             "tags": [
               "Azure",
               "Databricks",
