@@ -61,8 +61,11 @@ export default function Marcas() {
         return () => clearInterval(relojRef.current);
     }, [programar]);
 
+    // Acotado a lo que dibujan las copias. Clicks más rápidos que la transición
+    // reinician el reloj del reacomodo, y sin tope el índice se salía de las tres
+    // copias y la fila quedaba vacía hasta dejar de clickear.
     const mover = (direccion) => {
-        setPaso(p => p + direccion);
+        setPaso(p => Math.min(TOTAL * COPIAS - VISIBLES, Math.max(0, p + direccion)));
         programar();
     };
 

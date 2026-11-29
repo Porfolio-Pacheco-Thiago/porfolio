@@ -1,8 +1,11 @@
 import { prefiereMenosMovimiento } from './medidas';
 
-// Desplazamiento suave a una sección por id. Lo usan el Hero y el Navbar.
+// Desplazamiento suave a una sección por id. Lo usan el Hero y el Navbar. Un `behavior`
+// explícito pisa la preferencia del sistema, así que el movimiento reducido se mira acá.
 export function scrollToSection(id) {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById(id)?.scrollIntoView({
+        behavior: prefiereMenosMovimiento() ? 'instant' : 'smooth',
+    });
 }
 
 /** Cancela el desplazamiento en curso, si hay uno. */

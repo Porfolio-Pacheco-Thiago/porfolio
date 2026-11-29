@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom';
 import { useLang } from '../../context/lang-context';
 import { useAlternable } from '../../hooks/useAlternable';
 import { SIN_RIEL, escalaLienzo } from '../../lib/medidas';
-import { conVistaTransicion } from '../../lib/vista-transicion';
+import { conVistaTransicion, saltarTransicion } from '../../lib/vista-transicion';
 import ProjectCard from './projects/ProjectCard';
 import WireFigure from '../ui/WireFigure';
 import './Projects.css';
@@ -49,6 +49,9 @@ export default function Projects() {
     );
 
     const toggle = (id) => {
+        // Antes de medir nada: si un cierre sigue animando, su limpieza suelta el alto
+        // de la grilla, y tiene que hacerlo antes de que este click lo clave de nuevo.
+        saltarTransicion(activaRef);
         cerrarTapa();
         const cerrando = expandedId === id;
         // Se le clava el alto a la grilla antes de tocar nada. Las tarjetas que no se

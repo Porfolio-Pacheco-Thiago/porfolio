@@ -2,12 +2,13 @@ import { useState, useLayoutEffect, useMemo, useCallback } from 'react';
 import { flushSync } from 'react-dom';
 import { conVistaTransicion } from '../lib/vista-transicion';
 import { ThemeContext } from './theme-context';
+import { leerGuardado, guardar } from '../lib/guardado';
 
 const STORAGE_KEY = 'portfolio-theme';
 
 // Preferencia guardada > preferencia del sistema > oscuro
 function initialTheme() {
-    const stored = localStorage.getItem(STORAGE_KEY);
+    const stored = leerGuardado(STORAGE_KEY);
     if (stored === 'dark' || stored === 'light') return stored;
     return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 }
@@ -21,7 +22,7 @@ export function ThemeProvider({ children }) {
     // tema equivocado en el primer render.
     useLayoutEffect(() => {
         document.documentElement.setAttribute('data-theme', theme);
-        localStorage.setItem(STORAGE_KEY, theme);
+        guardar(STORAGE_KEY, theme);
     }, [theme]);
 
     const toggleTheme = useCallback(() => {

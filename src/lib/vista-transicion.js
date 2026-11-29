@@ -35,15 +35,50 @@ export function conVistaTransicion(cambio, { activaRef, alEmpezar, alTerminar } 
         return;
     }
 
-    activaRef?.current?.skipTransition();
+    // La anterior se salta y **su** limpieza corre ya, antes del `alEmpezar` de esta.
+    // Esperar a su `finished` no sirve: resuelve un instante después, ya con la nueva
+    // en marcha, y deshacía lo que la nueva acababa de preparar —sacaba `.morfando` o
+    // soltaba el alto de la grilla en medio del morph—.
+    saltarTransicion(activaRef);
     alEmpezar?.();
 
     const transicion = document.startViewTransition(cambio);
     if (activaRef) activaRef.current = transicion;
-    transicion.finished.finally(() => {
+    if (alTerminar) pendientes.set(transicion, alTerminar);
+    // Saltar una transición rechaza `ready` con un AbortError, y si el cambio lanza
+    // también rechaza `finished`: ninguno de los dos es un error de la página.
+    transicion.ready.catch(() => {});
+    transicion.finished.catch(() => {}).finally(() => {
         if (activaRef && activaRef.current === transicion) activaRef.current = null;
-        alTerminar?.();
+        terminar(transicion);
     });
+}
+
+/**
+ * Salta la transición en curso de `activaRef` y corre su limpieza ya.
+ *
+ * `conVistaTransicion` lo hace solo, pero hay quien necesita hacerlo **antes** de
+ * preparar la siguiente: Proyectos mide y clava el alto de la grilla antes de llamar, y
+ * si la limpieza de un cierre saltado corría después, le borraba ese alto.
+ *
+ * @param {{current: ViewTransition|null}} [activaRef]
+ */
+export function saltarTransicion(activaRef) {
+    const anterior = activaRef?.current;
+    if (!anterior) return;
+    activaRef.current = null;
+    anterior.skipTransition();
+    terminar(anterior);
+}
+
+/** Las limpiezas que todavía no corrieron, por transición. */
+const pendientes = new WeakMap();
+
+/** Corre la limpieza de `transicion` una sola vez, venga del salto o del final. */
+function terminar(transicion) {
+    const alTerminar = pendientes.get(transicion);
+    pendientes.delete(transicion);
+    alTerminar?.();
 }
 
 /**

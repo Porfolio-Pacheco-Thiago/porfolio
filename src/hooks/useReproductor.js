@@ -144,7 +144,14 @@ export function useReproductor({ idioma, clave } = {}) {
         // con el video andando. Leerlo cubre los dos casos, incluido el que motivó el
         // `false`: al reabrir la tarjeta el elemento está pausado de verdad, así que sigue
         // diciendo "Reproducir".
-        onLoadStart: e => { setTiempo(0); setDuracion(0); setVa(!e.currentTarget.paused); },
+        // El volumen también se relee: un `<video>` recién montado —otra demo— arranca
+        // con el suyo y no dispara `volumechange`, así que la barra seguía mostrando el
+        // mudo o el nivel del anterior.
+        onLoadStart: e => {
+            const v = e.currentTarget;
+            setTiempo(0); setDuracion(0); setVa(!v.paused);
+            setVolumen(v.volume); setMudo(v.muted);
+        },
         onVolumeChange: e => {
             setVolumen(e.currentTarget.volume);
             setMudo(e.currentTarget.muted);

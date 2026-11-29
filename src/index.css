@@ -407,7 +407,10 @@ html[data-calidad="baja"].tiene-cursor-propio * { cursor: auto !important; }
 }
 
 html {
-  scroll-behavior: smooth;
+  /* Solo sin movimiento reducido: los saltos de ancla también son movimiento. */
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
   /* Los globos decorativos sangran fuera de la columna de contenido a
      propósito. `clip` los recorta contra la ventana sin crear un contenedor
      de scroll, cosa que `hidden` sí haría. */

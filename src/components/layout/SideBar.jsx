@@ -39,8 +39,14 @@ export default function SideBar({ abierto, onCambio }) {
     // Si lo abrió el hero, el foco quedó a media pantalla de distancia: se lo
     // trae al riel. Si lo abrió su propio botón, no hay que moverle nada a
     // nadie —el botón está justo ahí—, de ahí la bandera.
+    //
+    // Solo ante un cambio, no al montar: el estado vive en App y sobrevive al riel, así
+    // que si el contacto quedó abierto mientras la ventana era angosta, al ensancharla el
+    // riel montaba ya abierto y le robaba el foco a lo que se estuviera usando.
+    const montado = useRef(false);
     useEffect(() => {
-        if (abierto && !desdeElRiel.current) primerEnlace.current?.focus();
+        if (montado.current && abierto && !desdeElRiel.current) primerEnlace.current?.focus();
+        montado.current = true;
         desdeElRiel.current = false;
     }, [abierto]);
 

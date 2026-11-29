@@ -2,13 +2,14 @@ import { useState, useEffect, useMemo, useCallback } from 'react';
 import { LangContext } from './lang-context';
 import en from '../i18n/en.json';
 import es from '../i18n/es.json';
+import { leerGuardado, guardar } from '../lib/guardado';
 
 const translations = { en, es };
 const STORAGE_KEY = 'portfolio-lang';
 
 // Preferencia guardada > idioma del navegador > inglés
 function initialLang() {
-    const stored = localStorage.getItem(STORAGE_KEY);
+    const stored = leerGuardado(STORAGE_KEY);
     if (stored && Object.hasOwn(translations, stored)) return stored;
     return navigator.language?.startsWith('es') ? 'es' : 'en';
 }
@@ -19,7 +20,7 @@ export function LangProvider({ children }) {
     useEffect(() => {
         // El <html lang> tiene que seguir al idioma activo (lectores de pantalla / SEO)
         document.documentElement.lang = lang;
-        localStorage.setItem(STORAGE_KEY, lang);
+        guardar(STORAGE_KEY, lang);
     }, [lang]);
 
     const toggleLang = useCallback(() => {
